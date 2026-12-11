@@ -20,7 +20,9 @@
     {{!-- Custom background color --}}
     <style>
 :root {
-  --background-color: {{@custom.site_background_color}}
+  --background-color: {{@custom.site_background_color}};
+  /* Unchanged by dark mode; used to keep the header in its light colors */
+  --site-background-color: {{@custom.site_background_color}};
 }
     </style>
 
@@ -41,6 +43,19 @@
       var textColor = (yiq >= 128) ? 'dark' : 'light';
 
       document.documentElement.className = `has-${textColor}-text`;
+    </script>
+
+    {{!-- Dark mode: apply the saved choice (or the OS preference) before first paint to avoid a flash.
+          Must run after the script above, which overwrites the <html> class. Toggle lives in assets/js/dark-mode.js --}}
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.add(theme);
+      })();
     </script>
 
     {{!-- For rendering LaTeX --}}

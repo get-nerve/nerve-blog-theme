@@ -44,6 +44,9 @@ production stylesheet in assets/built/screen.css
   21.2. Footer bar
   21.3. Footer signup
 22. Lightbox
+23. Dark mode
+  23.1. Toggle button
+  23.2. Colors
 
 */
 
@@ -3364,4 +3367,141 @@ figcaption a {
 
 .pswp--minimal--dark .pswp__top-bar {
     background: none;
+}
+
+/* 23. Dark mode
+/* ----------------------------------------------------------
+   Toggled by .dark / .light on <html> (default.hbs + assets/js/dark-mode.js).
+   Colors and toggle icon match bcantrill.dtrace.org. The header is
+   deliberately left unchanged in dark mode. */
+
+/* 23.1. Toggle button */
+
+/* Same color and hover as the other header items: white, fading to off-white (opacity 0.8) on hover */
+.gh-dark-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    color: #fff;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.gh-dark-toggle:hover {
+    opacity: 0.8;
+}
+
+.gh-dark-toggle line {
+    fill: none;
+    stroke: currentColor;
+}
+
+.gh-dark-toggle .mode-moon circle {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.gh-dark-toggle .mode-sunny circle {
+    fill: none;
+    stroke: currentColor;
+}
+
+.gh-dark-toggle .mode-sunny,
+html.dark .gh-dark-toggle .mode-moon {
+    display: none;
+}
+
+html.dark .gh-dark-toggle .mode-sunny {
+    display: block;
+}
+
+/* One copy lives in the desktop actions, one in the mobile brand bar */
+@media (max-width: 767px) {
+    .gh-navigation-actions .gh-dark-toggle {
+        display: none;
+    }
+
+    .gh-navigation-brand .gh-dark-toggle {
+        margin: 0 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .gh-navigation-brand .gh-dark-toggle {
+        display: none;
+    }
+}
+
+/* 23.2. Colors */
+
+html.dark {
+    color-scheme: dark;
+    --background-color: #131418;
+    --color-lighter-gray: rgb(255 255 255 / 0.06);
+    --color-light-gray: #2d2d2d;
+    --color-mid-gray: #4a4d56;
+    --color-dark-gray: #eaeaea;
+    --color-darker-gray: #eaeaea;
+    --color-primary-text: #babdc4;
+    --color-secondary-text: #767f87;
+    --color-border: #1b1d25;
+    --color-dark-border: #4a4d56;
+}
+
+/* Restore the light values inside the header so it looks the same in both modes */
+html.dark .gh-navigation {
+    color-scheme: light;
+    --background-color: var(--site-background-color);
+    --color-lighter-gray: rgb(0 0 0 / 0.05);
+    --color-light-gray: #e6e6e6;
+    --color-mid-gray: #ccc;
+    --color-dark-gray: rgb(1, 1, 1);
+    --color-darker-gray: #15171a;
+    --color-primary-text: #15171a;
+    --color-secondary-text: rgb(0 0 0 / 0.55);
+    --color-border: rgb(0 0 0 / 0.08);
+    --color-dark-border: rgb(0 0 0 / 0.55);
+}
+
+html.dark :is(h1, h2, h3, h4, h5, h6, strong, b):not(.gh-navigation *) {
+    color: #eaeaea;
+}
+
+html.dark a:not(.gh-navigation *) {
+    border-bottom-color: #4a4d56;
+    text-decoration-color: #4a4d56;
+}
+
+html.dark .gh-content a {
+    color: #77a8fd;
+}
+
+html.dark .gh-content a:is(:hover, :active, :focus) {
+    color: #5292ff;
+    opacity: 1;
+}
+
+html.dark a:focus {
+    outline-color: rgb(44 118 246 / 0.6);
+}
+
+html.dark blockquote:not([class]) {
+    color: #9b9ba3;
+    border-color: #4a4d56;
+}
+
+html.dark :is(li, p) > code,
+html.dark kbd {
+    color: #c2c4ca;
+    background-color: #2d2d2d;
+}
+
+html.dark :is(hr, table, thead, th, td, tr) {
+    border-color: #1b1d25;
+}
+
+html.dark .gh-button:not(.gh-navigation *) {
+    color: #131418;
+    background-color: #eaeaea;
 }

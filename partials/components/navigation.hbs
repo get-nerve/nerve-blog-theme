@@ -18,6 +18,7 @@
                 {{/match}}
               </span>
             </span>
+            {{> "dark-mode-toggle"}}
             {{navigation}}
             <!-- {{> "search-toggle"}} -->
             <!-- <button class="gh-burger gh-icon-button" aria-label="Menu"> -->
@@ -37,6 +38,7 @@
 
         <div class="gh-navigation-actions">
             {{navigation}}
+            {{> "dark-mode-toggle"}}
             {{#unless @site.members_enabled}}
                 {{^match navigationLayout "Stacked"}}
                     {{> "search-toggle"}}
