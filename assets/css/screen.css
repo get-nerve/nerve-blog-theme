@@ -485,6 +485,13 @@ button.gh-form-input {
     max-height: 40px;
 }
 
+/* Inline SVG logo (partials/icons/logo.hbs) — set `color` to recolor it */
+.gh-navigation-logo-svg {
+    height: 40px;
+    width: auto;
+    color: #fff;
+}
+
 .gh-navigation-menu {
     display: flex;
     gap: 24px;
@@ -607,7 +614,7 @@ LOGO   Home About Collection Author Portal             Login Subscribe
 }
 
 @media (min-width: 768px) {
-    .gh-navigation.is-left-logo .gh-navigation-logo:not(:has(img)) {
+    .gh-navigation.is-left-logo .gh-navigation-logo:not(:has(img, svg)) {
         top: -2px;
     }
 }

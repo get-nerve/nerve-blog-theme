@@ -4,11 +4,7 @@
         <div class="gh-navigation-brand">
             <span>
               <a class="gh-navigation-logo is-title" href="https://get-nerve.com">
-                  {{#if @site.logo}}
-                      <img src="{{@site.logo}}" alt="{{@site.title}}">
-                  {{else}}
-                      {{@site.title}}
-                  {{/if}}
+                  {{> "icons/logo"}}
               </a>
               <span class="gh-navigation-subscript">
                 {{#match pTag.name "journal"}}
