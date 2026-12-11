@@ -3372,8 +3372,8 @@ figcaption a {
 /* 23. Dark mode
 /* ----------------------------------------------------------
    Toggled by .dark / .light on <html> (default.hbs + assets/js/dark-mode.js).
-   Colors and toggle icon match bcantrill.dtrace.org. The header is
-   deliberately left unchanged in dark mode. */
+   Colors and toggle icon match bcantrill.dtrace.org. The header keeps its
+   light-mode colors; only its background image changes in dark mode. */
 
 /* 23.1. Toggle button */
 
@@ -3462,6 +3462,56 @@ html.dark .gh-navigation {
     --color-secondary-text: rgb(0 0 0 / 0.55);
     --color-border: rgb(0 0 0 / 0.08);
     --color-dark-border: rgb(0 0 0 / 0.55);
+}
+
+/* Dark mode uses one light header image for every tag (overrides the .gh-navigation-bg-* images) */
+html.dark .gh-navigation {
+    background-image: url("../images/blog_header_white.png");
+}
+
+/* Header text, logo and icons switch from white to red so they read on the light image */
+html.dark .gh-navigation,
+html.dark .gh-navigation :is(.gh-navigation-actions, .nav, .gh-navigation-subscript, .gh-navigation-logo-svg, .gh-dark-toggle) {
+    color: #fc2646;
+}
+
+/* Heavier toggle icon in dark mode, desktop and mobile */
+html.dark .gh-navigation .gh-dark-toggle svg {
+    stroke-width: 1.6;
+}
+
+/* Heavier nav links and search icon on desktop (logo and "Blog" unchanged; mobile keeps normal weights) */
+@media (min-width: 768px) {
+    html.dark .gh-navigation .nav a {
+        font-weight: 700;
+    }
+
+    html.dark .gh-navigation .gh-search svg {
+        stroke-width: 2.75;
+    }
+
+    /* One soft grey box behind the links and icons so they read over dark patches of the header image */
+    html.dark .gh-navigation .gh-navigation-actions {
+        position: relative;
+        isolation: isolate;
+    }
+
+    html.dark .gh-navigation .gh-navigation-actions::before {
+        position: absolute;
+        inset: -5px 4px -5px -12px; /* right side offsets the search button's 16px margin */
+        z-index: -1;
+        content: "";
+        background-color: rgb(222 222 222 / 0.7);
+        border-radius: 4px;
+        filter: blur(5px);
+        pointer-events: none;
+    }
+}
+
+/* Translucent white panel inside the logo border (rect in partials/icons/logo.hbs) */
+html.dark .gh-logo-fill {
+    fill: #fff;
+    fill-opacity: 0.8;
 }
 
 html.dark :is(h1, h2, h3, h4, h5, h6, strong, b):not(.gh-navigation *) {
