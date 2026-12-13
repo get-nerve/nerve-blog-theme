@@ -86,6 +86,24 @@
       text-decoration: none;
     }
 
+    /* The TOC sits inside .gh-content, so undo the post's list spacing (li + li and nested-list
+       margins), which left uneven gaps, including after collapsed subsections */
+    .gh-toc .toc-list-item,
+    .gh-toc .toc-list {
+      margin-top: 0;
+    }
+
+    .gh-toc .toc-list-item {
+      padding: 4px 0;
+    }
+
+    /* A sub-list sits inside its parent item, above the parent's bottom padding; shift it so
+       sub-entries get the same gaps as top-level ones */
+    .gh-toc .toc-list .toc-list {
+      padding-top: 4px;
+      margin-bottom: -4px;
+    }
+
     .is-collapsible {
       transition: none;
     }

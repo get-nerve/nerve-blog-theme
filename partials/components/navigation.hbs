@@ -19,8 +19,8 @@
               </span>
             </span>
             {{> "dark-mode-toggle"}}
-            {{!-- Mobile-only nav links (Home/About), hidden for now to make room for the dark mode toggle --}}
-            {{!-- {{navigation}} --}}
+            {{!-- Mobile: Home/About live in the hamburger menu instead of the bar --}}
+            {{> "nav-menu"}}
             <!-- {{> "search-toggle"}} -->
             <!-- <button class="gh-burger gh-icon-button" aria-label="Menu"> -->
             <!--     {{> "icons/burger"}} -->
@@ -38,7 +38,7 @@
         </nav>
 
         <div class="gh-navigation-actions">
-            {{navigation}}
+            {{!-- Home/About live in the hamburger menu instead of the bar --}}
             {{> "dark-mode-toggle"}}
             {{#unless @site.members_enabled}}
                 {{^match navigationLayout "Stacked"}}
@@ -61,6 +61,7 @@
                 <!--     {{/unless}} -->
                 <!-- </div> -->
             {{/unless}}
+            {{> "nav-menu"}}
         </div>
 
     </div>

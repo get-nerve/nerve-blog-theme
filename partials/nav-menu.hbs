@@ -1,0 +1,10 @@
+{{!-- Hamburger menu holding the site navigation (Home/About, managed in Ghost admin under Settings → Navigation).
+      Behavior in assets/js/nav-menu.js, styles in section 24 of screen.css --}}
+<div class="gh-menu">
+    <button class="gh-menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        {{> "icons/burger"}}
+    </button>
+    <div class="gh-menu-panel" hidden>
+        {{navigation}}
+    </div>
+</div>

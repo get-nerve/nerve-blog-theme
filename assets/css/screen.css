@@ -47,6 +47,7 @@ production stylesheet in assets/built/screen.css
 23. Dark mode
   23.1. Toggle button
   23.2. Colors
+24. Hamburger menu
 
 */
 
@@ -3471,7 +3472,7 @@ html.dark .gh-navigation {
 
 /* Header text, logo and icons switch from white to red so they read on the light image */
 html.dark .gh-navigation,
-html.dark .gh-navigation :is(.gh-navigation-actions, .nav, .gh-navigation-subscript, .gh-navigation-logo-svg, .gh-dark-toggle) {
+html.dark .gh-navigation :is(.gh-navigation-actions, .nav, .gh-navigation-subscript, .gh-navigation-logo-svg, .gh-dark-toggle, .gh-menu-toggle) {
     color: #fc2646;
 }
 
@@ -3498,7 +3499,7 @@ html.dark .gh-navigation .gh-dark-toggle svg {
 
     html.dark .gh-navigation .gh-navigation-actions::before {
         position: absolute;
-        inset: -5px 4px -5px -12px; /* right side offsets the search button's 16px margin */
+        inset: -5px -12px;
         z-index: -1;
         content: "";
         background-color: rgb(222 222 222 / 0.7);
@@ -3554,4 +3555,133 @@ html.dark :is(hr, table, thead, th, td, tr) {
 html.dark .gh-button:not(.gh-navigation *) {
     color: #131418;
     background-color: #eaeaea;
+}
+
+/* Table of contents (styles in default.hbs + tocbot.css). It sits inside .gh-content,
+   so keep its links from taking the blue post-link color */
+html.dark .gh-toc a,
+html.dark .gh-toc a:is(:hover, :active, :focus) {
+    color: inherit;
+}
+
+html.dark .gh-toc .is-active-link {
+    color: #eaeaea;
+}
+
+/* tocbot's track line is #eee, too bright on the dark background; the active marker stays light */
+html.dark .gh-toc .toc-link::before {
+    background-color: #2d2d2d;
+}
+
+html.dark .gh-toc .is-active-link::before {
+    background-color: #eaeaea;
+}
+
+/* 24. Hamburger menu
+/* ----------------------------------------------------------
+   partials/nav-menu.hbs + assets/js/nav-menu.js. The panel holds {{navigation}},
+   so the header's .nav styles are overridden here (ID selector to beat the mobile #gh-navigation rules). */
+
+.gh-menu {
+    position: relative;
+    display: inline-flex;
+}
+
+/* Same look and hover as the other header items */
+.gh-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    color: #fff;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+.gh-menu-toggle:hover {
+    opacity: 0.8;
+}
+
+.gh-menu-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+#gh-navigation .gh-menu-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 100;
+    min-width: 160px;
+    padding: 8px 0;
+    text-align: left;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 7px 20px -5px rgb(0 0 0 / 0.15);
+}
+
+#gh-navigation .gh-menu-panel .nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#gh-navigation .gh-menu-panel .nav li {
+    margin: 0;
+    list-style: none;
+    opacity: 1;
+    transform: none;
+}
+
+#gh-navigation .gh-menu-panel .nav a {
+    display: block;
+    padding: 8px 20px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #15171a;
+    text-shadow: none;
+}
+
+#gh-navigation .gh-menu-panel .nav a:hover {
+    background-color: rgb(0 0 0 / 0.05);
+    opacity: 1;
+}
+
+/* The menu now sits right of search, so drop search's trailing margin to keep the gaps even */
+.gh-navigation-actions .gh-search {
+    margin-right: 0;
+}
+
+/* One copy in the desktop actions, one in the mobile brand bar */
+@media (max-width: 767px) {
+    .gh-navigation-actions .gh-menu {
+        display: none;
+    }
+
+    /* 16px from the right edge, matching the logo's gap on the left */
+    .gh-navigation-brand .gh-menu {
+        margin-right: 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .gh-navigation-brand .gh-menu {
+        display: none;
+    }
+}
+
+html.dark #gh-navigation .gh-menu-panel {
+    background-color: #1b1d25;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 7px 20px -5px rgb(0 0 0 / 0.5);
+}
+
+html.dark #gh-navigation .gh-menu-panel .nav a {
+    color: #eaeaea;
+}
+
+html.dark #gh-navigation .gh-menu-panel .nav a:hover {
+    background-color: rgb(255 255 255 / 0.06);
 }
