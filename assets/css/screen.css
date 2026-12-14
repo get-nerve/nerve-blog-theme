@@ -48,6 +48,7 @@ production stylesheet in assets/built/screen.css
   23.1. Toggle button
   23.2. Colors
 24. Hamburger menu
+25. Mobile table of contents
 
 */
 
@@ -3423,13 +3424,18 @@ html.dark .gh-dark-toggle .mode-sunny {
         display: none;
     }
 
-    .gh-navigation-brand .gh-dark-toggle {
+    /* Mobile toggle + hamburger sit together in .gh-navigation-icons (partials/components/navigation.hbs) */
+    .gh-navigation-icons {
+        display: flex;
+        gap: 16px;
+        align-items: center;
         margin: 0 16px;
     }
 }
 
 @media (min-width: 768px) {
-    .gh-navigation-brand .gh-dark-toggle {
+    .gh-navigation-brand .gh-dark-toggle,
+    .gh-navigation-icons {
         display: none;
     }
 }
@@ -3498,6 +3504,25 @@ html.dark .gh-navigation .gh-dark-toggle svg {
     }
 
     html.dark .gh-navigation .gh-navigation-actions::before {
+        position: absolute;
+        inset: -5px -12px;
+        z-index: -1;
+        content: "";
+        background-color: rgb(222 222 222 / 0.7);
+        border-radius: 4px;
+        filter: blur(5px);
+        pointer-events: none;
+    }
+}
+
+/* Same grey box behind the mobile icons */
+@media (max-width: 767px) {
+    html.dark .gh-navigation .gh-navigation-icons {
+        position: relative;
+        isolation: isolate;
+    }
+
+    html.dark .gh-navigation .gh-navigation-icons::before {
         position: absolute;
         inset: -5px -12px;
         z-index: -1;
@@ -3617,7 +3642,7 @@ html.dark .gh-toc .is-active-link::before {
     text-align: left;
     background-color: #fff;
     border-radius: 5px;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 7px 20px -5px rgb(0 0 0 / 0.15);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.08);
 }
 
 #gh-navigation .gh-menu-panel .nav {
@@ -3661,10 +3686,6 @@ html.dark .gh-toc .is-active-link::before {
         display: none;
     }
 
-    /* 16px from the right edge, matching the logo's gap on the left */
-    .gh-navigation-brand .gh-menu {
-        margin-right: 16px;
-    }
 }
 
 @media (min-width: 768px) {
@@ -3684,4 +3705,136 @@ html.dark #gh-navigation .gh-menu-panel .nav a {
 
 html.dark #gh-navigation .gh-menu-panel .nav a:hover {
     background-color: rgb(255 255 255 / 0.06);
+}
+
+/* 25. Mobile table of contents
+/* ----------------------------------------------------------
+   partials/mobile-toc.hbs + assets/js/mobile-toc.js. A tab hangs off the bottom of the nav
+   banner on the left and sticks to the top of the screen once the banner scrolls away.
+   Phones only; wider screens have the sidebar TOC (1550px+). */
+
+.gh-mobile-toc {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    /* Zero-height sticky strip, so the tab overlaps the page instead of pushing it down */
+    .gh-mobile-toc:not([hidden]) {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        display: block;
+        height: 0;
+    }
+
+    .gh-mobile-toc-inner {
+        position: absolute;
+        top: 0;
+        left: 16px;
+        max-width: calc(100vw - 32px);
+    }
+
+    .gh-mobile-toc-tab {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        max-width: 100%;
+        padding: 6px 12px 7px;
+        font-family: var(--gh-font-body, var(--font-sans));
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #15171a;
+        cursor: pointer;
+        background-color: #fff;
+        border: 0;
+        border-radius: 0 0 5px 5px;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.08);
+    }
+
+    .gh-mobile-toc-current {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .gh-mobile-toc-tab svg {
+        flex-shrink: 0;
+        width: 12px;
+        height: 12px;
+        transition: transform 0.2s ease;
+    }
+
+    .gh-mobile-toc-tab[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    /* Same panel style as the hamburger menu dropdown */
+    .gh-mobile-toc-panel {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: min(320px, calc(100vw - 32px));
+        max-height: 60vh;
+        padding: 8px 0;
+        overflow-y: auto;
+        background-color: #fff;
+        border-radius: 5px;
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.04), 0 4px 12px -4px rgb(0 0 0 / 0.08);
+    }
+
+    .gh-mobile-toc-list {
+        padding: 0 20px;
+        margin: 0;
+        list-style: none;
+    }
+
+    /* Track line with a marker on the current heading, like the desktop TOC */
+    .gh-mobile-toc-link {
+        display: block;
+        padding: 6px 0 6px 14px;
+        font-size: 1.5rem;
+        line-height: 1.4;
+        color: #15171a;
+        border-bottom: 0;
+        border-left: 2px solid #eee;
+    }
+
+    .gh-mobile-toc-link.is-h3 {
+        padding-left: 28px;
+    }
+
+    .gh-mobile-toc-link.is-h4 {
+        padding-left: 42px;
+    }
+
+    .gh-mobile-toc-link.is-active {
+        font-weight: 600;
+        border-left-color: var(--color-dark-gray);
+    }
+
+    /* Land headings below the sticky tab when jumping to them */
+    .gh-content :is(h1, h2, h3, h4) {
+        scroll-margin-top: 56px;
+    }
+
+    html.dark .gh-mobile-toc-tab,
+    html.dark .gh-mobile-toc-panel {
+        background-color: #1b1d25;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 7px 20px -5px rgb(0 0 0 / 0.5);
+    }
+
+    html.dark .gh-mobile-toc-tab {
+        color: #eaeaea;
+    }
+
+    html.dark .gh-mobile-toc-link {
+        color: #babdc4;
+        border-left-color: #2d2d2d;
+    }
+
+    html.dark .gh-mobile-toc-link.is-active {
+        color: #eaeaea;
+        border-left-color: #eaeaea;
+    }
 }

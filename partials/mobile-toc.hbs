@@ -1,0 +1,14 @@
+{{!-- Mobile table of contents: a tab hanging off the nav banner that shows the current heading; tap it to
+      jump to another one. The list is built from the post's headings (same as the desktop TOC) by
+      assets/js/mobile-toc.js, which also un-hides this when the post has headings. Styles: section 25 of screen.css --}}
+<div class="gh-mobile-toc" hidden>
+    <div class="gh-mobile-toc-inner">
+        <button class="gh-mobile-toc-tab" type="button" aria-expanded="false" aria-controls="gh-mobile-toc-panel">
+            <span class="gh-mobile-toc-current"></span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <nav class="gh-mobile-toc-panel" id="gh-mobile-toc-panel" aria-label="Table of contents" hidden>
+            <ul class="gh-mobile-toc-list"></ul>
+        </nav>
+    </div>
+</div>

@@ -18,9 +18,12 @@
                 {{/match}}
               </span>
             </span>
-            {{> "dark-mode-toggle"}}
-            {{!-- Mobile: Home/About live in the hamburger menu instead of the bar --}}
-            {{> "nav-menu"}}
+            {{!-- Mobile icons, wrapped so dark mode can put one grey box behind them.
+                  Home/About live in the hamburger menu instead of the bar --}}
+            <div class="gh-navigation-icons">
+                {{> "dark-mode-toggle"}}
+                {{> "nav-menu"}}
+            </div>
             <!-- {{> "search-toggle"}} -->
             <!-- <button class="gh-burger gh-icon-button" aria-label="Menu"> -->
             <!--     {{> "icons/burger"}} -->
