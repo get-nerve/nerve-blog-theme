@@ -49,6 +49,7 @@ production stylesheet in assets/built/screen.css
   23.2. Colors
 24. Hamburger menu
 25. Mobile table of contents
+26. Footnotes
 
 */
 
@@ -3549,12 +3550,13 @@ html.dark a:not(.gh-navigation *) {
     text-decoration-color: #4a4d56;
 }
 
+/* Post links: light grey, a step lighter than the body text (the underline also marks them) */
 html.dark .gh-content a {
-    color: #77a8fd;
+    color: #d4d6db;
 }
 
 html.dark .gh-content a:is(:hover, :active, :focus) {
-    color: #5292ff;
+    color: #eaeaea;
     opacity: 1;
 }
 
@@ -3837,4 +3839,65 @@ html.dark #gh-navigation .gh-menu-panel .nav a:hover {
         color: #eaeaea;
         border-left-color: #eaeaea;
     }
+}
+
+/* 26. Footnotes
+/* ----------------------------------------------------------
+   Built from ^[note] text by assets/js/footnotes.js, using the same markup as Ghost's
+   Markdown-card footnotes, so this styles both. */
+
+.gh-content .footnote-ref {
+    font-size: 0.7em;
+    line-height: 0;
+}
+
+.gh-content :is(.footnote-ref, .footnotes) a {
+    text-decoration: none;
+    border-bottom: 0;
+}
+
+.gh-content .footnote-ref a {
+    padding: 0 1px;
+    font-weight: 600;
+}
+
+.gh-content .footnotes {
+    font-size: 0.85em;
+    color: var(--color-secondary-text);
+}
+
+.gh-content .footnotes-list {
+    padding-left: 2.4em;
+}
+
+.gh-content .footnote-item p {
+    margin: 0;
+}
+
+.gh-content .footnote-item :is(a:not(.footnote-backref), strong, em) {
+    color: var(--color-primary-text);
+}
+
+.gh-content .footnote-item a:not(.footnote-backref) {
+    border-bottom: 1px solid var(--color-mid-gray);
+}
+
+/* Keep jump targets clear of the top of the screen (and the sticky mobile TOC tab) */
+.gh-content :is(.footnote-ref a, .footnote-item) {
+    scroll-margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .gh-content :is(.footnote-ref a, .footnote-item) {
+        scroll-margin-top: 64px;
+    }
+}
+
+/* In dark mode, footnote links match the post links */
+html.dark .gh-content :is(.footnote-ref, .footnotes) a {
+    color: #d4d6db;
+}
+
+html.dark .gh-content :is(.footnote-ref, .footnotes) a:is(:hover, :active, :focus) {
+    color: #eaeaea;
 }
